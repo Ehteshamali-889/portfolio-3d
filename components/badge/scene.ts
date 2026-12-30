@@ -25,19 +25,27 @@ function roundedShape(w: number, h: number, r: number) {
   return s;
 }
 
+// Give the browser a turn between heavy steps so the page stays responsive.
+const breathe = () => new Promise<void>((done) => setTimeout(done, 0));
+
 /** A lanyard badge with rope physics. `onYank` fires when it is pulled hard and released. */
 export async function createBadge(stage: HTMLElement, onYank: () => void, calm: boolean): Promise<Badge> {
   await document.fonts.ready;
-  const [front, back] = await Promise.all([drawFront(), drawBack()]);
+  const front = await drawFront();
+  await breathe();
+  const back = await drawBack();
+  await breathe();
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
   stage.appendChild(renderer.domElement);
+  await breathe();
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  await breathe();
   scene.environmentIntensity = 0.55;
   const sun = new THREE.DirectionalLight(0xffffff, 1.1);
   sun.position.set(3, 4, 8);
@@ -156,9 +164,11 @@ export async function createBadge(stage: HTMLElement, onYank: () => void, calm: 
   const target = new THREE.Vector3(),
     grab = new THREE.Vector3();
 
-  const resize = () => {
-    const { clientWidth: w, clientHeight: h } = stage;
+  // Sizes come from the observer, so nothing here makes the browser lay the page out again.
+  let sized = false;
+  const resize = (w: number, h: number) => {
     if (!w || !h) return;
+    sized = true;
     renderer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -166,8 +176,7 @@ export async function createBadge(stage: HTMLElement, onYank: () => void, calm: 
     camera.position.z =
       (VIEW / 2 / Math.tan(THREE.MathUtils.degToRad(13))) * Math.max(1, 0.62 / camera.aspect);
   };
-  resize();
-  const sizes = new ResizeObserver(resize);
+  const sizes = new ResizeObserver(([entry]) => resize(entry.contentRect.width, entry.contentRect.height));
   sizes.observe(stage);
 
   // ---- pointer
@@ -344,7 +353,7 @@ export async function createBadge(stage: HTMLElement, onYank: () => void, calm: 
       }
       sparkGeometry.attributes.position.needsUpdate = true;
     }
-    renderer.render(scene, camera);
+    if (sized) renderer.render(scene, camera);
   };
 
   // Fixed time step, paused while the badge is off screen.

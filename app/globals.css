@@ -140,8 +140,9 @@ h1 {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 300px;
-  border-radius: 16px;
+  width: 280px;
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(7, 9, 32, 0.35));
 }
 .controls {
   position: absolute;

@@ -10,7 +10,7 @@ export const me = {
   email: "ehtesham7643@gmail.com",
   // Portrait used on the badge and the skill map. `zoom` is how much of the width the badge shows,
   // `top` is where its crop starts (both are fractions of the picture).
-  photo: { src: "/variant.jpg", zoom: 0.8, top: 0.07 },
+  photo: { src: "/variant.webp", thumb: "/variant-thumb.webp", poster: "/badge-poster.webp", zoom: 0.8, top: 0.07 },
   github: "https://github.com/Ehteshamali-889",
   linkedin: "https://www.linkedin.com/in/ehtesham-ali-47408137a/",
 };

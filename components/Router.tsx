@@ -54,10 +54,10 @@ export function Router() {
   }, [active, channel]);
 
   useEffect(() => {
-    draw();
+    // The observer reports once after layout, so the first draw never forces a reflow.
     const observer = new ResizeObserver(draw);
     if (board.current) observer.observe(board.current);
-    document.fonts?.ready.then(draw);
+    document.fonts?.ready.then(() => requestAnimationFrame(draw));
     return () => observer.disconnect();
   }, [draw, offset]);
 
@@ -101,7 +101,7 @@ export function Router() {
           ))}
         </svg>
         <div className="source" ref={ref("source")} style={place("source")} onPointerDown={drag("source")}>
-          <img src={me.photo.src} alt={me.name} draggable={false} />
+          <img src={me.photo.thumb} alt={me.name} width={200} height={200} draggable={false} />
           <span>
             <i className="dot" />
             {me.status}

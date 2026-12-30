@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Badge } from "@/components/Badge";
 import { CopyEmail } from "@/components/CopyEmail";
 import { Router } from "@/components/Router";
@@ -53,7 +54,7 @@ export default function Home() {
             <article className="product" id={p.id} key={p.id}>
               <a className="frame" href={p.url} {...out} aria-label={`Open ${p.name}`}>
                 <span aria-hidden="true">{p.url.replace("https://", "")}</span>
-                <img src={p.shot} alt={`${p.name} home page`} width={1280} height={800} loading="lazy" />
+                <Image src={p.shot} alt={`${p.name} home page`} width={1280} height={800} sizes="(max-width: 860px) 92vw, 640px" />
               </a>
               <div className="about">
                 <h3>{p.name}</h3>
