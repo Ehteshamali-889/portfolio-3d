@@ -1,0 +1,12 @@
+# dependencies and build output
+node_modules
+.next
+*.tsbuildinfo
+next-env.d.ts
+
+# local settings
+.env*
+
+# written by `next dev` for AI coding tools
+AGENTS.md
+CLAUDE.md
