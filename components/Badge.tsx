@@ -66,7 +66,16 @@ export function Badge() {
     <>
       <div className="stage" ref={stage} role="img" aria-label="Ehtesham Ali's ID badge hanging on a lanyard">
         {(!ready || failed) && (
-          <img src={me.photo.poster} alt="" width={512} height={750} decoding="async" />
+          <img
+            src={me.photo.poster}
+            srcSet={`${me.photo.posterSmall} 280w, ${me.photo.poster} 512w`}
+            sizes="280px"
+            alt=""
+            width={512}
+            height={750}
+            fetchPriority="high"
+            decoding="async"
+          />
         )}
       </div>
       {!failed && (

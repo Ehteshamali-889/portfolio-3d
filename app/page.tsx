@@ -52,9 +52,15 @@ export default function Home() {
           <h2>Two products you can open right now</h2>
           {products.map((p) => (
             <article className="product" id={p.id} key={p.id}>
-              <a className="frame" href={p.url} {...out} aria-label={`Open ${p.name}`}>
-                <span aria-hidden="true">{p.url.replace("https://", "")}</span>
-                <Image src={p.shot} alt={`${p.name} home page`} width={1280} height={800} sizes="(max-width: 860px) 92vw, 640px" />
+              <a className="frame" href={p.url} {...out}>
+                <span>{p.url.replace("https://", "")}</span>
+                <Image
+                  src={p.shot}
+                  alt={`${p.name} home page`}
+                  width={1280}
+                  height={800}
+                  sizes="(max-width: 860px) 92vw, 640px"
+                />
               </a>
               <div className="about">
                 <h3>{p.name}</h3>
